@@ -63,7 +63,7 @@ class UserActivityAPITest(APITestCase):
 
     def setUp(self):
         """Set up test environment with API URL and test user."""
-        self.list_url = reverse('useractivity-list')
+        self.list_url = reverse('user-activity-list')
         self.user = User.objects.create_user(
             username='apiuser', password='password')
 
@@ -106,8 +106,8 @@ class UserActivityAPITest(APITestCase):
         activity = UserActivity.objects.latest('timestamp')
         self.assertEqual(activity.user, self.user)
 
-    def test_x_forwarded_for_ip(self):
-        """Test that X-Forwarded-For header is used for IP if present."""
+    def test_client_ip_ignores_spoofed_x_forwarded_for(self):
+        """X-Real-IP (set by nginx) wins over the client-controlled X-Forwarded-For."""
         data = {
             "action": "PROXY_VISIT",
             "path": "/",
@@ -117,7 +117,8 @@ class UserActivityAPITest(APITestCase):
             self.list_url,
             data,
             format='json',
-            HTTP_X_FORWARDED_FOR="10.0.0.1, 192.168.1.1"
+            HTTP_X_FORWARDED_FOR="6.6.6.6, 10.0.0.1",
+            HTTP_X_REAL_IP="10.0.0.1"
         )
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)

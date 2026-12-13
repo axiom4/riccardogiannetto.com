@@ -7,6 +7,7 @@ import hashlib
 import uuid
 from django.conf import settings
 from django.utils import timezone
+from rg_api.permissions import get_client_ip
 try:
     import geoip2.database
     import geoip2.errors
@@ -74,13 +75,7 @@ class AnalyticsMiddleware:
         return response
 
     def _get_client_ip(self, request):
-        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-        if x_forwarded_for:
-            # First IP in the list is the client
-            ip = x_forwarded_for.split(',', 1)[0].strip()
-        else:
-            ip = request.META.get(
-                'HTTP_X_REAL_IP') or request.META.get('REMOTE_ADDR')
+        ip = get_client_ip(request)
 
         if not ip:
             return None

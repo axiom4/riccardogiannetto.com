@@ -14,6 +14,6 @@ updates:
 
   # Maintain dependencies for PyPi
   - package-ecosystem: "pip"
-    directory: "/rg_api"
+    directory: "/"
     schedule:
       interval: "weekly"

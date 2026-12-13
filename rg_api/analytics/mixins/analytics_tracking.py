@@ -2,6 +2,7 @@
 Mixin for analytics tracking within ViewSets.
 """
 import logging
+from rg_api.permissions import get_client_ip
 from ..models import UserActivity
 
 logger = logging.getLogger(__name__)
@@ -54,10 +55,7 @@ class AnalyticsTrackingMixin:
 
     def _get_client_ip(self, request):
         """Extracts the client IP address from the request."""
-        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-        if x_forwarded_for:
-            return x_forwarded_for.split(',')[0]
-        return request.META.get('REMOTE_ADDR')
+        return get_client_ip(request)
 
     def _get_user(self, request):
         """Returns the authenticated user or None."""
