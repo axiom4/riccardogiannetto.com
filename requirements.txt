@@ -30,7 +30,7 @@ pillow==13.0.0
 propcache==0.5.4
 python-dotenv==1.2.4
 PyYAML==6.0.4
-redis==8.2.0
+redis==8.2.1
 referencing==0.37.0
 requests==2.34.2
 rpds-py==2026.9.1
