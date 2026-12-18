@@ -38,7 +38,7 @@ sqlparse==0.6.1
 tzdata==2026.6
 uritemplate==4.2.0
 urllib3==2.8.0
-uvicorn==0.56.0
+uvicorn==0.57.0
 webencodings==0.6.1
 yarl==1.25.1
 zipp==4.1.2
