@@ -37,7 +37,7 @@ rpds-py==2026.9.1
 sqlparse==0.6.1
 tzdata==2026.6
 uritemplate==4.2.0
-urllib3==2.8.0
+urllib3==2.8.1
 uvicorn==0.56.0
 webencodings==0.6.1
 yarl==1.25.1
