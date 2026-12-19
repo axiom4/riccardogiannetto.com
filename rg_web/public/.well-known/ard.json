@@ -4,7 +4,7 @@
     {
       "identifier": "urn:air:riccardogiannetto.com:portfolio",
       "displayName": "Riccardo Giannetto Photography",
-      "type": "text/plain",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://www.riccardogiannetto.com/llms.txt",
       "description": "Nature and wildlife photography portfolio and blog: landscapes, wildlife, birds and macro.",
       "representativeQueries": [
