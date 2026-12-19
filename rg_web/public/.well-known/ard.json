@@ -1,0 +1,16 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:riccardogiannetto.com:portfolio",
+      "displayName": "Riccardo Giannetto Photography",
+      "type": "text/plain",
+      "url": "https://www.riccardogiannetto.com/llms.txt",
+      "description": "Nature and wildlife photography portfolio and blog: landscapes, wildlife, birds and macro.",
+      "representativeQueries": [
+        "nature and wildlife photography portfolio",
+        "map of photo shoot locations"
+      ]
+    }
+  ]
+}
