@@ -8,6 +8,7 @@ from unittest.mock import patch
 from PIL import Image
 from django.test import override_settings
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from rest_framework.test import APITestCase
 from rest_framework import status
@@ -93,6 +94,17 @@ class ImageGalleryAPITest(APITestCase):
             width=500,
             height=300,
         )
+
+    def test_gallery_with_images_links_them_by_slug(self):
+        """List and detail must link images through their slug lookup."""
+        cache.clear()  # responses are cached and shared between tests
+        expected = [f'http://testserver/portfolio/images/{self.image.slug}']
+
+        response = self.client.get('/portfolio/galleries')
+        self.assertEqual(response.data['results'][0]['images'], expected)
+
+        response = self.client.get(f'/portfolio/galleries/{self.gallery.id}')
+        self.assertEqual(response.data['images'], expected)
 
     @override_settings(IMAGE_GENERATOR_MAX_WIDTH=4000)
     @patch('gallery.views.image_gallery_view.ImageOptimizer.compress_and_resize')

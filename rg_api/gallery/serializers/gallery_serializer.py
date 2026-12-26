@@ -20,7 +20,8 @@ class GallerySerializer(serializers.HyperlinkedModelSerializer):
     images = serializers.HyperlinkedRelatedField(
         many=True,
         read_only=True,
-        view_name='image-detail'
+        view_name='image-detail',
+        lookup_field='slug'
     )
 
     class Meta:
