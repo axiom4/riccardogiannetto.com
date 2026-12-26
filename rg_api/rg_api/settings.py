@@ -256,7 +256,7 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 MEDIA_ROOT = os.environ.get('MEDIA_ROOT', 'files')
 MEDIA_URL = '/files/'
 
-GEOIP_PATH = str(BASE_DIR / 'geoip' / 'GeoLite2-City.mmdb')
+GEOIP_PATH = os.environ.get('GEOIP_PATH', str(BASE_DIR / 'geoip' / 'GeoLite2-City.mmdb'))
 
 X_FRAME_OPTIONS = 'SAMEORIGIN'
 
