@@ -20,7 +20,7 @@ idna==3.22
 inflection==0.6.1
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-Markdown==3.11.4
+Markdown==3.11.5
 martor==1.9.2
 maxminddb==3.3.0
 multidict==7.3.0
@@ -28,12 +28,12 @@ mysqlclient==2.3.2
 nh3==0.3.8
 pillow==13.0.0
 propcache==0.5.4
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 PyYAML==6.0.5
 redis==8.2.1
 referencing==0.37.0
 requests==2.34.2
-rpds-py==2026.9.1
+rpds-py==2026.12.2
 sqlparse==0.6.1
 tzdata==2026.6
 uritemplate==4.2.0
